@@ -1,0 +1,73 @@
+name: policybridge-platform
+services:
+  # Backend Django API
+  - name: backend
+    source_dir: backend
+    github:
+      repo: your-username/policybridge-platform
+      branch: main
+    run_command: python manage.py migrate && python manage.py collectstatic --noinput && gunicorn bridge_backend.wsgi:application --bind 0.0.0.0:$PORT
+    environment_slug: python
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 8000
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        type: SECRET
+      - key: SECRET_KEY
+        value: "your-secret-key-here"
+        scope: RUN_TIME
+      - key: DEBUG
+        value: "False"
+        scope: RUN_TIME
+      - key: GROQ_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: ALLOWED_HOSTS
+        value: "your-domain.com,api.your-domain.com"
+        scope: RUN_TIME
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://your-domain.com,https://www.your-domain.com"
+        scope: RUN_TIME
+    health_check:
+      http_path: /api/thematic-areas/
+
+  # Frontend Next.js App
+  - name: frontend
+    source_dir: .
+    github:
+      repo: your-username/policybridge-platform
+      branch: main
+    run_command: npm run build && npm start
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 3000
+    envs:
+      - key: NEXT_PUBLIC_API_URL
+        value: "https://backend-your-app-id.ondigitalocean.app"
+        scope: RUN_TIME
+      - key: NODE_ENV
+        value: "production"
+        scope: RUN_TIME
+
+# PostgreSQL Database
+databases:
+  - name: policybridge-db
+    engine: PG
+    version: "15"
+    size: db-s-dev-database
+    num_nodes: 1
+
+# Static Site (Optional - for documentation)
+static_sites:
+  - name: docs
+    source_dir: docs
+    github:
+      repo: your-username/policybridge-platform
+      branch: main
+    build_command: npm run build
+    output_dir: dist
+    routes:
+      - path: /docs

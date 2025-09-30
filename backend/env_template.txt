@@ -1,0 +1,23 @@
+# PolicyBridge Platform Environment Variables
+# Copy this file to .env and fill in your values
+
+# Database Configuration (Supabase)
+DATABASE_URL=postgresql://postgres:your_password@db.your_project_ref.supabase.co:5432/postgres
+
+# Django Settings
+SECRET_KEY=your-secret-key-here
+DEBUG=True
+
+# Groq API Configuration
+GROQ_API_KEY=your-groq-api-key-here
+
+# Email Configuration (Optional)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_HOST_USER=your-email@gmail.com
+EMAIL_HOST_PASSWORD=your-app-password
+EMAIL_USE_TLS=True
+DEFAULT_FROM_EMAIL=your-email@gmail.com
+
+# CORS Settings
+CORS_ALLOW_ALL_ORIGINS=True
