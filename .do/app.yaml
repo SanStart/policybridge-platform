@@ -4,7 +4,7 @@ services:
   - name: backend
     source_dir: backend
     github:
-      repo: your-username/policybridge-platform
+      repo: SanStart/policybridge-platform
       branch: main
     run_command: python manage.py migrate && python manage.py collectstatic --noinput && gunicorn bridge_backend.wsgi:application --bind 0.0.0.0:$PORT
     environment_slug: python
@@ -37,7 +37,7 @@ services:
   - name: frontend
     source_dir: .
     github:
-      repo: your-username/policybridge-platform
+      repo: SanStart/policybridge-platform
       branch: main
     run_command: npm run build && npm start
     environment_slug: node-js
@@ -65,7 +65,7 @@ static_sites:
   - name: docs
     source_dir: docs
     github:
-      repo: your-username/policybridge-platform
+      repo: SanStart/policybridge-platform
       branch: main
     build_command: npm run build
     output_dir: dist
