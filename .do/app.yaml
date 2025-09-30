@@ -46,7 +46,7 @@ services:
     http_port: 3000
     envs:
       - key: NEXT_PUBLIC_API_URL
-        value: "https://backend-your-app-id.ondigitalocean.app"
+        value: "https://backend-TBD.ondigitalocean.app"
         scope: RUN_TIME
       - key: NODE_ENV
         value: "production"
@@ -61,13 +61,13 @@ databases:
     num_nodes: 1
 
 # Static Site (Optional - for documentation)
-static_sites:
-  - name: docs
-    source_dir: docs
-    github:
-      repo: SanStart/policybridge-platform
-      branch: main
-    build_command: npm run build
-    output_dir: dist
-    routes:
-      - path: /docs
+# static_sites:
+#   - name: docs
+#     source_dir: docs
+#     github:
+#       repo: SanStart/policybridge-platform
+#       branch: main
+#     build_command: npm run build
+#     output_dir: dist
+#     routes:
+#       - path: /docs
